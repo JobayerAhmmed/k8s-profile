@@ -196,11 +196,6 @@ pc.defineParameter(
     advanced=True,
     longDescription="Choose where you want the SSL certificates deployed.  Currently the only option is for them to be configured as part of the web proxy to the dashboard.")
 pc.defineParameter(
-    "doNFS","Enable NFS",
-    portal.ParameterType.BOOLEAN,True,
-    longDescription="We enable NFS by default, to be used by persistent volumes in Kubernetes services.",
-    advanced=True)
-pc.defineParameter(
     "nfsAsync","Export NFS volume async",
     portal.ParameterType.BOOLEAN,False,
     longDescription="Force the default NFS volume to be exported `async`.  When enabled, clients will only be given asynchronous write behavior even if they request sync or write with sync flags.  This is dangerous, but some applications that rely on persistent storage cannot be configured to use more helpful sync options (e.g., fsync instead of O_DIRECT).  It will give you the absolute best performance, however.",
